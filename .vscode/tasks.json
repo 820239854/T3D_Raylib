@@ -1,0 +1,174 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Build Debug",
+            "type": "shell",
+            "command": "${workspaceFolder}\\build.bat",
+            "args": ["Debug", "${input:chapter}"],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "panel": "shared",
+                "showReuseMessage": false,
+                "clear": true
+            },
+            "problemMatcher": {
+                "owner": "cpp",
+                "fileLocation": "absolute",
+                "pattern": {
+                    "regexp": "^(.*)\\((\\d+)\\)\\s*:\\s+(warning|error)\\s+\\w+(\\d+)?\\s*:\\s+(.*)$",
+                    "file": 1,
+                    "line": 2,
+                    "severity": 3,
+                    "message": 5
+                }
+            },
+            "options": {
+                "cwd": "${workspaceFolder}"
+            }
+        },
+        {
+            "label": "Build Release",
+            "type": "shell",
+            "command": "${workspaceFolder}\\build.bat",
+            "args": ["Release", "${input:chapter}"],
+            "group": "build",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "panel": "shared",
+                "showReuseMessage": false,
+                "clear": true
+            },
+            "problemMatcher": {
+                "owner": "cpp",
+                "fileLocation": "absolute",
+                "pattern": {
+                    "regexp": "^(.*)\\((\\d+)\\)\\s*:\\s+(warning|error)\\s+\\w+(\\d+)?\\s*:\\s+(.*)$",
+                    "file": 1,
+                    "line": 2,
+                    "severity": 3,
+                    "message": 5
+                }
+            },
+            "options": {
+                "cwd": "${workspaceFolder}"
+            }
+        },
+        {
+            "label": "Debug with RemedyBG",
+            "type": "shell",
+            "command": "${workspaceFolder}\\Misc\\Debug\\remedybg\\remedybg.exe",
+            "args": [
+                "${workspaceFolder}\\Build\\Debug\\${input:chapter}.exe"
+            ],
+            "dependsOn": "Build Debug",
+            "presentation": {
+                "echo": true,
+                "reveal": "silent",
+                "panel": "shared"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Run Debug Build",
+            "type": "shell",
+            "command": "${workspaceFolder}\\Build\\Debug\\${input:chapter}.exe",
+            "dependsOn": "Build Debug",
+            "group": "test",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "panel": "dedicated"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Run Release Build", 
+            "type": "shell",
+            "command": "${workspaceFolder}\\Build\\Release\\${input:chapter}.exe",
+            "dependsOn": "Build Release",
+            "group": "test",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "panel": "dedicated"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Clean All",
+            "type": "shell",
+            "command": "cmd",
+            "args": ["/c", "if exist Build rmdir /s /q Build && echo Build directory cleaned!"],
+            "group": "build",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "panel": "shared"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Clean Chapter",
+            "type": "shell", 
+            "command": "cmd",
+            "args": ["/c", "if exist Build\\Debug\\${input:chapter}.* del Build\\Debug\\${input:chapter}.* && if exist Build\\Release\\${input:chapter}.* del Build\\Release\\${input:chapter}.* && echo Chapter ${input:chapter} cleaned!"],
+            "group": "build",
+            "presentation": {
+                "echo": true,
+                "reveal": "always", 
+                "panel": "shared"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Setup Chapter",
+            "type": "shell",
+            "command": "cmd",
+            "args": ["/c", "mkdir Dest\\${input:newChapter} 2>nul & echo Chapter ${input:newChapter} directory created!"],
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "panel": "shared"
+            },
+            "problemMatcher": []
+        }
+    ],
+    "inputs": [
+        {
+            "id": "chapter",
+            "description": "Select chapter to build",
+            "default": "T3DIICHAP01",
+            "type": "pickString",
+            "options": [
+                "T3DIICHAP01",
+                "T3DIICHAP02", 
+                "T3DIICHAP03",
+                "T3DIICHAP05",
+                "T3DIICHAP06",
+                "T3DIICHAP07",
+                "T3DIICHAP08",
+                "T3DIICHAP09",
+                "T3DIICHAP10",
+                "T3DIICHAP11",
+                "T3DIICHAP12",
+                "T3DIICHAP13",
+                "T3DIICHAP14",
+                "T3DIICHAP15",
+                "T3DIICHAP16"
+            ]
+        },
+        {
+            "id": "newChapter",
+            "description": "Enter new chapter name (e.g., T3DIICHAP01)",
+            "default": "T3DIICHAP01",
+            "type": "promptString"
+        }
+    ]
+}

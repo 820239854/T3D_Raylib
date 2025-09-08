@@ -1,0 +1,29 @@
+[
+    {
+        "key": "f5",
+        "command": "workbench.action.tasks.runTask",
+        "args": "Debug with RemedyBG",
+        "when": "resourceExtname == .cpp || resourceExtname == .h"
+    },
+    {
+        "key": "ctrl+f5",
+        "command": "workbench.action.tasks.runTask", 
+        "args": "Run Debug Build",
+        "when": "resourceExtname == .cpp || resourceExtname == .h"
+    },
+    {
+        "key": "ctrl+shift+b",
+        "command": "workbench.action.tasks.runTask",
+        "args": "Build Debug"
+    },
+    {
+        "key": "ctrl+shift+r",
+        "command": "workbench.action.tasks.runTask",
+        "args": "Build Release"
+    },
+    {
+        "key": "ctrl+shift+delete",
+        "command": "workbench.action.tasks.runTask",
+        "args": "Clean All"
+    }
+]
