@@ -75,7 +75,7 @@ if not exist "%RAYLIB_LIB%" (
         set RAYLIB_CFLAGS=/O2 /MD /DNDEBUG
     )
     
-    :: Compile raylib source files
+    :: Compile raylib source files including GLFW
     cl /c /nologo /W2 /EHsc !RAYLIB_CFLAGS! ^
        /D_CRT_SECURE_NO_WARNINGS /DPLATFORM_DESKTOP ^
        /I%RAYLIB_SRC% /I%RAYLIB_SRC%\external\glfw\include ^
@@ -86,6 +86,7 @@ if not exist "%RAYLIB_LIB%" (
        %RAYLIB_SRC%\rmodels.c ^
        %RAYLIB_SRC%\utils.c ^
        %RAYLIB_SRC%\raudio.c ^
+       %RAYLIB_SRC%\rglfw.c ^
        /Fo%BUILD_DIR%\obj\
     
     if !errorlevel! neq 0 (
