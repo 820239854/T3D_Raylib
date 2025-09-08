@@ -1,0 +1,40 @@
+# Build outputs
+Build/
+bin/
+obj/
+
+# Executable files
+*.exe
+*.dll
+*.pdb
+*.ilk
+*.obj
+*.lib
+
+# Visual Studio files
+.vs/
+.vscode/settings.json
+.vscode/c_cpp_properties.json
+
+# Debug files
+*.log
+*.tmp
+
+# Raylib (will be cloned separately)
+Libs/raylib/
+
+# Windows specific
+Thumbs.db
+Desktop.ini
+
+# Backup files
+*.bak
+*.orig
+*~
+
+# RemedyBG session files
+*.rdbg_session
+
+# Temp directories
+temp/
+tmp/

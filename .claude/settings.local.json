@@ -1,0 +1,27 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(find:*)",
+      "Bash(mkdir:*)",
+      "Bash(tree:*)",
+      "Bash(mv:*)",
+      "Bash(scripts/build.bat)",
+      "Bash(powershell:*)",
+      "Bash(if exist \"C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\Common7\\Tools\\VsDevCmd.bat\" echo Found Community)",
+      "Bash(if exist \"C:\\Program Files\\Microsoft Visual Studio\\2022\\Professional\\Common7\\Tools\\VsDevCmd.bat\" echo Found Professional)",
+      "Bash(if exist \"C:\\Program Files\\Microsoft Visual Studio\\2022\\Enterprise\\Common7\\Tools\\VsDevCmd.bat\" echo Found Enterprise)",
+      "Read(//c/Program Files/Microsoft Visual Studio/2022/**)",
+      "Bash(scripts/build_wrapper.bat)",
+      "Bash(scripts/build_fixed.bat)",
+      "Bash(timeout:*)",
+      "Bash(cmd.exe:*)",
+      "Bash(dir:*)",
+      "Bash(cmd /c:*)",
+      "Bash(git init:*)",
+      "Bash(git add:*)"
+    ],
+    "deny": [],
+    "ask": []
+  },
+  "outputStyle": "Explanatory"
+}
